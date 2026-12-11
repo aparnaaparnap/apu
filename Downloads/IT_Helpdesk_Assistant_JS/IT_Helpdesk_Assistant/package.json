@@ -1,0 +1,16 @@
+{
+  "name": "it-helpdesk-assistant",
+  "version": "1.0.0",
+  "description": "IT Helpdesk Assistant with Groq AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "groq-sdk": "^1.6.0",
+    "mongoose": "^9.13.4"
+  }
+}

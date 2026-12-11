@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Helpdesk Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🎧 IT Helpdesk</h2>
+
+    <nav>
+      <a href="#" class="active" data-page="dashboard">🏠 Dashboard</a>
+      <a href="#" data-page="chat-page">💬 Chat Assistant</a>
+      <a href="#" data-page="create-page">➕ Create Ticket</a>
+      <a href="#" data-page="tickets-page">🎫 Support Tickets</a>
+      <a href="#" data-page="about-page">ℹ️ About</a>
+    </nav>
+
+    <p class="sidebar-footer">IT Support System</p>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <h2 id="page-title">Dashboard</h2>
+      <span>🟢 System Online</span>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page">
+      <h1>Welcome to IT Helpdesk Assistant!</h1>
+      <p>Report an IT issue and get quick support.</p>
+
+      <div class="dashboard-cards">
+
+        <div class="card">
+          <h2>💬</h2>
+          <h3>Chat Assistant</h3>
+          <p>Get instant IT support.</p>
+          <button onclick="showPage('chat-page')">Open Chat</button>
+        </div>
+
+        <div class="card">
+          <h2>➕</h2>
+          <h3>Create Ticket</h3>
+          <p>Report your IT problem.</p>
+          <button onclick="showPage('create-page')">Create Ticket</button>
+        </div>
+
+        <div class="card">
+          <h2>🎫</h2>
+          <h3>Support Tickets</h3>
+          <p>View your submitted tickets.</p>
+          <button onclick="showPage('tickets-page')">View Tickets</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Chat Assistant -->
+    <section id="chat-page" class="page hidden">
+      <section class="panel">
+        <h2>How can we help?</h2>
+
+        <div class="quick-help">
+          <button type="button" data-question="I cannot connect to Wi-Fi.">Wi-Fi issue</button>
+          <button type="button" data-question="My computer is running slowly.">Slow computer</button>
+          <button type="button" data-question="I forgot my password.">Password help</button>
+          <button type="button" data-question="My printer is not working.">Printer issue</button>
+        </div>
+
+        <div id="chat" class="chat" aria-live="polite">
+          <div class="bubble bot">
+            Hi! I'm your IT Helpdesk Assistant.
+            Choose a common issue or type your question.
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input"
+            placeholder="Type your IT question..."
+            autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </section>
+
+    <!-- Create Ticket -->
+    <section id="create-page" class="page hidden">
+      <section class="panel">
+        <h2>Create a support ticket</h2>
+
+        <form id="ticket-form" class="ticket-form">
+
+          <input name="name"
+            placeholder="Your name" required>
+
+          <input name="email"
+            type="email"
+            placeholder="Email address" required>
+
+          <select name="category" required>
+            <option value="">Select issue category</option>
+            <option>Hardware</option>
+            <option>Software</option>
+            <option>Network</option>
+            <option>Login / Password</option>
+            <option>Printer</option>
+            <option>Other</option>
+          </select>
+
+          <textarea name="description"
+            placeholder="Describe your problem..."
+            rows="4" required></textarea>
+
+          <button type="submit">Submit ticket</button>
+        </form>
+
+        <p id="ticket-message" class="message"></p>
+      </section>
+    </section>
+
+    <!-- Support Tickets -->
+    <section id="tickets-page" class="page hidden">
+      <section class="panel">
+
+        <div class="ticket-heading">
+          <h2>Support tickets</h2>
+          <button id="refresh-tickets" class="secondary">Refresh</button>
+        </div>
+
+        <div id="tickets" class="tickets">
+          Loading tickets...
+        </div>
+
+      </section>
+    </section>
+
+    <!-- About -->
+    <section id="about-page" class="page hidden">
+      <section class="panel">
+        <h2>About IT Helpdesk Assistant</h2>
+
+        <p>
+          IT Helpdesk Assistant is a web-based application
+          designed to help users solve common IT problems.
+        </p>
+
+        <br>
+
+        <p><b>Features:</b></p>
+        <ul>
+          <li>Chatbot-based IT assistance</li>
+          <li>Support ticket creation</li>
+          <li>View submitted support tickets</li>
+          <li>Quick troubleshooting suggestions</li>
+        </ul>
+
+        <br>
+
+        <p><b>Technologies Used:</b></p>
+        <p>HTML, CSS, JavaScript, Node.js and Express.</p>
+      </section>
+    </section>
+
+  </main>
+</div>
+
+<!-- Sidebar Navigation -->
+<script>
+function showPage(pageId) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
+  document.getElementById(pageId).classList.remove("hidden");
+
+  document.querySelectorAll(".sidebar nav a").forEach(link => {
+    link.classList.remove("active");
+
+    if (link.dataset.page === pageId) {
+      link.classList.add("active");
+    }
+  });
+
+  const titles = {
+    dashboard: "Dashboard",
+    "chat-page": "Chat Assistant",
+    "create-page": "Create Ticket",
+    "tickets-page": "Support Tickets",
+    "about-page": "About"
+  };
+
+  document.getElementById("page-title").textContent = titles[pageId];
+}
+
+document.querySelectorAll(".sidebar nav a").forEach(link => {
+  link.addEventListener("click", function(event) {
+    event.preventDefault();
+    showPage(this.dataset.page);
+  });
+});
+</script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
